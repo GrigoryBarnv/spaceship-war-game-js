@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="logo">My<span>Site</span></div>
+      <nav class="nav">
+        <button class="nav-link active" data-tab="home">Home</button>
+        <button class="nav-link" data-tab="about">About Me</button>
+        <button class="nav-link" data-tab="my-projects">My Projects</button>
+        <button class="nav-link" data-tab="library-projects">Library Projects</button>
+        <button class="nav-link" data-tab="github">GitHub</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section class="tab-panel active" id="home">
+        <h1>Welcome</h1>
+        <p>
+          This is a simple personal site with quick access to information about me,
+          my work, and my code.
+        </p>
+      </section>
+
+      <section class="tab-panel" id="about">
+        <h1>About Me</h1>
+        <p>
+          Write a short introduction about yourself here &mdash; who you are,
+          what you enjoy working on, and what you are currently learning or building.
+        </p>
+      </section>
+
+      <section class="tab-panel" id="my-projects">
+        <h1>My Projects</h1>
+        <ul class="card-list">
+          <li class="card">
+            <h2>Project One</h2>
+            <p>A brief description of one of your main projects.</p>
+          </li>
+          <li class="card">
+            <h2>Project Two</h2>
+            <p>Another project you are proud of or actively working on.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tab-panel" id="library-projects">
+        <h1>Library Projects</h1>
+        <ul class="card-list">
+          <li class="card">
+            <h2>Library / Tool One</h2>
+            <p>Describe a library, tool, or reusable component you created.</p>
+          </li>
+          <li class="card">
+            <h2>Library / Tool Two</h2>
+            <p>Another library or open-source contribution you want to highlight.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tab-panel" id="github">
+        <h1>GitHub</h1>
+        <p>
+          Link your GitHub profile or featured repositories here.
+        </p>
+        <p>
+          Example:
+          <a href="https://github.com/your-username" target="_blank" rel="noopener">
+            Visit my GitHub
+          </a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <small>&copy; <span id="year"></span> Your Name. All rights reserved.</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
