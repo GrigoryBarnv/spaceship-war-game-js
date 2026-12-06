@@ -1,86 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stellar Duel</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="logo">My<span>Site</span></div>
-      <nav class="nav">
-        <button class="nav-link active" data-tab="home">Home</button>
-        <button class="nav-link" data-tab="about">About Me</button>
-        <button class="nav-link" data-tab="my-projects">My Projects</button>
-        <button class="nav-link" data-tab="library-projects">Library Projects</button>
-        <button class="nav-link" data-tab="github">GitHub</button>
-      </nav>
-    </header>
+    <canvas id="scene"></canvas>
 
-    <main class="content">
-      <section class="tab-panel active" id="home">
-        <h1>Welcome</h1>
-        <p>
-          This is a simple personal site with quick access to information about me,
-          my work, and my code.
+    <div id="hud" class="hidden">
+      <div class="hud-panel hud-left">
+        <div class="hud-label">
+          <span id="player-ship-name">Falcon</span>
+          <small id="player-weapon"></small>
+        </div>
+        <div class="healthbar"><div class="fill" id="player-health"></div></div>
+        <div class="hud-text" id="player-health-text"></div>
+      </div>
+
+      <div class="hud-panel hud-right">
+        <div class="hud-label">
+          <span id="enemy-ship-name">Viper</span>
+          <small>Enemy</small>
+        </div>
+        <div class="healthbar"><div class="fill enemy" id="enemy-health"></div></div>
+        <div class="hud-text" id="enemy-health-text"></div>
+      </div>
+
+      <div class="hud-top" id="hud-difficulty"></div>
+      <div class="hud-warning hidden" id="hud-warning">Boundary &mdash; turn back</div>
+
+      <div class="hud-bottom">
+        <span id="hud-speed"></span>
+        <span id="hint-mouse">Mouse steers &middot; A / D roll &middot; W boost &middot; S brake &middot; Arrow keys switch to keyboard steering</span>
+        <span id="hint-keys" class="hidden">Arrow keys steer &middot; A / D roll &middot; W boost &middot; S brake &middot; Move the mouse to steer with it again</span>
+      </div>
+
+      <div id="crosshair"></div>
+      <div id="reticle"></div>
+      <div id="target-marker"><span id="target-dist"></span></div>
+      <div id="target-arrow"></div>
+      <div id="hit-flash"></div>
+    </div>
+
+    <div id="menu" class="overlay">
+      <div class="menu-panel">
+        <h1>Stellar Duel</h1>
+        <p class="tagline">Pick a ship. Your guns fire on their own &mdash; just fly.</p>
+        <p class="controls">
+          Mouse steers (cursor on the crosshair = straight) or use the arrow keys &middot; A / D roll
+          &middot; W boost &middot; S brake &middot; Enter launches
         </p>
-      </section>
 
-      <section class="tab-panel" id="about">
-        <h1>About Me</h1>
-        <p>
-          Write a short introduction about yourself here &mdash; who you are,
-          what you enjoy working on, and what you are currently learning or building.
-        </p>
-      </section>
+        <div class="ship-list" id="ship-list"></div>
+        <div class="ship-detail" id="ship-detail">
+          <h3 id="ship-name"></h3>
+          <p class="weapon" id="ship-weapon"></p>
+          <p class="ship-desc" id="ship-desc"></p>
+          <div id="ship-stats"></div>
+        </div>
 
-      <section class="tab-panel" id="my-projects">
-        <h1>My Projects</h1>
-        <ul class="card-list">
-          <li class="card">
-            <h2>Project One</h2>
-            <p>A brief description of one of your main projects.</p>
-          </li>
-          <li class="card">
-            <h2>Project Two</h2>
-            <p>Another project you are proud of or actively working on.</p>
-          </li>
-        </ul>
-      </section>
+        <div class="row">
+          <span class="row-label">Bot difficulty</span>
+          <div class="seg" id="difficulty">
+            <button data-diff="easy">Easy</button>
+            <button data-diff="medium" class="active">Medium</button>
+            <button data-diff="hard">Hard</button>
+          </div>
+        </div>
 
-      <section class="tab-panel" id="library-projects">
-        <h1>Library Projects</h1>
-        <ul class="card-list">
-          <li class="card">
-            <h2>Library / Tool One</h2>
-            <p>Describe a library, tool, or reusable component you created.</p>
-          </li>
-          <li class="card">
-            <h2>Library / Tool Two</h2>
-            <p>Another library or open-source contribution you want to highlight.</p>
-          </li>
-        </ul>
-      </section>
+        <button id="launch-btn" class="primary">Launch</button>
+      </div>
+    </div>
 
-      <section class="tab-panel" id="github">
-        <h1>GitHub</h1>
-        <p>
-          Link your GitHub profile or featured repositories here.
-        </p>
-        <p>
-          Example:
-          <a href="https://github.com/your-username" target="_blank" rel="noopener">
-            Visit my GitHub
-          </a>
-        </p>
-      </section>
-    </main>
+    <div id="gameover" class="overlay hidden">
+      <div class="gameover-panel">
+        <h2 id="result-title"></h2>
+        <p id="result-subtitle"></p>
+        <button id="again-btn" class="primary">Play again</button>
+      </div>
+    </div>
 
-    <footer class="site-footer">
-      <small>&copy; <span id="year"></span> Your Name. All rights reserved.</small>
-    </footer>
+    <div id="fade"></div>
 
-    <script src="script.js"></script>
+    <script src="lib/three.min.js"></script>
+    <script src="js/ships.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/bot.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>
